@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Navigation from "@/components/Navigation";
+import { Calendar } from "@/components/ui/calendar";
 
 export default function RegisterPage() {
   const handleRegister = React.useCallback(() => {
@@ -98,9 +99,11 @@ export default function RegisterPage() {
       courseInterest: '',
       experience: 'beginner',
       goal: '',
-      webinarDates: [] as string[],
+      sessionDate: '',
+      sessionTime: '',
       agreeToTerms: false
     });
+    const [selectedDate, setSelectedDate] = React.useState<Date | undefined>(undefined);
 
     // State for form submission
     const [submitting, setSubmitting] = React.useState(false);
@@ -117,105 +120,52 @@ export default function RegisterPage() {
       {id: 'Digital Marketing', name: 'Digital Marketing'}
     ];
 
-    // Webinar dates options
-    const webinarDates = [
-      {id: 'December 6, 2025', date: 'December 6, 2025 (Saturday)', time: '7:30 PM - 9:00 PM'},
-      {id: 'December 7, 2025', date: 'December 7, 2025 (Sunday)', time: '7:30 PM - 9:00 PM'},
-      {id: 'December 13, 2025', date: 'December 13, 2025 (Saturday)', time: '7:30 PM - 9:00 PM'},
-      {id: 'December 14, 2025', date: 'December 14, 2025 (Sunday)', time: '7:30 PM - 9:00 PM'},
-      {id: 'December 20, 2025', date: 'December 20, 2025 (Saturday)', time: '7:30 PM - 9:00 PM'},
-      {id: 'December 21, 2025', date: 'December 21, 2025 (Sunday)', time: '7:30 PM - 9:00 PM'},
-      {id: 'December 27, 2025', date: 'December 27, 2025 (Saturday)', time: '7:30 PM - 9:00 PM'},
-      {id: 'December 28, 2025', date: 'December 28, 2025 (Sunday)', time: '7:30 PM - 9:00 PM'}
-    ];
-
     // Handle form input changes
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-      const {name, value, type} = e.target;
+      const { name, value, type } = e.target;
       const target = e.target as HTMLInputElement;
-      
       if (type === 'checkbox') {
-        if (name === 'agreeToTerms') {
-          setFormData({
-            ...formData,
-            [name]: target.checked
-          });
-        } else if (name.startsWith('webinar-')) {
-          const dateId = name.replace('webinar-', '');
-          if (target.checked) {
-            setFormData({
-              ...formData,
-              webinarDates: [...formData.webinarDates, dateId]
-            });
-          } else {
-            setFormData({
-              ...formData,
-              webinarDates: formData.webinarDates.filter(date => date !== dateId)
-            });
-          }
-        }
+        setFormData({ ...formData, [name]: target.checked });
       } else {
-        setFormData({
-          ...formData,
-          [name]: value
-        });
+        setFormData({ ...formData, [name]: value });
       }
     };
+
+    const timeSlots = Array.from({ length: 31 }, (_, i) => {
+      const totalMins = 7 * 60 + i * 30;
+      const h = Math.floor(totalMins / 60);
+      const m = totalMins % 60;
+      const period = h < 12 ? 'AM' : 'PM';
+      const display = h > 12 ? h - 12 : h === 0 ? 12 : h;
+      return `${display}:${m === 0 ? '00' : '30'} ${period}`;
+    });
 
     // Handle form submission to Google Forms
     const handleSubmit = async (e: React.FormEvent) => {
       e.preventDefault();
       setError('');
 
-      // Validate form
-      if (!formData.fullName || !formData.email || !formData.phone || !formData.courseInterest || formData.webinarDates.length === 0 || !formData.agreeToTerms) {
-        setError('Please fill in all required fields and agree to the terms.');
+      if (!formData.fullName || !formData.email || !formData.phone || !formData.courseInterest || !formData.sessionDate || !formData.sessionTime || !formData.agreeToTerms) {
+        setError('Please fill in all required fields, select a date and time, and agree to the terms.');
         return;
       }
 
       setSubmitting(true);
 
       try {
-        // These are the entry IDs from your Google Form - update these with the actual IDs
-        const formEntryIds = {
-          fullName: 'entry.1258749518',           // Full Name
-          email: 'entry.1473319049',              // Email Address
-          phone: 'entry.1774438593',              // Phone Number
-          education: 'entry.366300360',           // Education Background
-          courseInterest: 'entry.1726663694',     // Course Interest
-          experience: 'entry.1143618733',         // Experience Level
-          goal: 'entry.1847183126',               // Goals for this program
-          webinarDates: 'entry.1151409417',       // Available Webinar Dates
-          agreeToTerms: 'entry.1375305524'        // Terms Agreement
-        };
-
-        // Your actual Google Form submission URL
-        const googleFormSubmitUrl = 'https://docs.google.com/forms/d/e/1FAIpQLSekNiTmC2_c7U8t9A5tohGvIULiMLVJr3Tmq8HWOgri8fElgQ/formResponse';
-
-        // Create form data object for URL parameters
-        const params = new URLSearchParams();
-        params.append(formEntryIds.fullName, formData.fullName);
-        params.append(formEntryIds.email, formData.email);
-        params.append(formEntryIds.phone, formData.phone);
-        params.append(formEntryIds.education, formData.education || '');
-        params.append(formEntryIds.courseInterest, formData.courseInterest);
-        params.append(formEntryIds.experience, formData.experience);
-        params.append(formEntryIds.goal, formData.goal || '');
-
-        // Handle multiple webinar dates
-        formData.webinarDates.forEach(date => {
-          params.append(formEntryIds.webinarDates, date);
+        const res = await fetch('/api/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(formData),
         });
 
-        // Handle terms agreement (Yes/No)
-        params.append(formEntryIds.agreeToTerms, formData.agreeToTerms ? 'Yes' : 'No');
-
-        // Due to CORS restrictions, we'll redirect to the form submission URL
-        window.location.href = `${googleFormSubmitUrl}?${params.toString()}&submit=Submit`;
+        if (!res.ok) {
+          const data = await res.json();
+          throw new Error(data.error || 'Submission failed. Please try again.');
+        }
 
         setSubmitted(true);
-
-        // Clear form
+        setSelectedDate(undefined);
         setFormData({
           fullName: '',
           email: '',
@@ -224,11 +174,12 @@ export default function RegisterPage() {
           courseInterest: '',
           experience: 'beginner',
           goal: '',
-          webinarDates: [],
+          sessionDate: '',
+          sessionTime: '',
           agreeToTerms: false
         });
-      } catch (error) {
-        setError('An error occurred. Please try again.');
+      } catch (err: unknown) {
+        setError(err instanceof Error ? err.message : 'An error occurred. Please try again.');
       } finally {
         setSubmitting(false);
       }
@@ -440,31 +391,65 @@ export default function RegisterPage() {
                     ></textarea>
                   </div>
 
-                  {/* Webinar Dates */}
+                  {/* Session Date & Time */}
                   <div>
-                    <label className="block text-sm font-medium text-gray-600 mb-2">
-                      Available Webinar Dates <span className="text-red-500">*</span>
+                    <label className="block text-sm font-medium text-gray-600 mb-1">
+                      Preferred Session Date &amp; Time <span className="text-red-500">*</span>
                     </label>
                     <p className="text-gray-500 text-sm mb-4">
-                      Select all dates you&apos;re available to attend the program introduction webinar:
+                      Pick a date from the calendar and choose a time that works for you:
                     </p>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                      {webinarDates.map(webinar => (
-                        <div key={webinar.id} className="flex items-center space-x-3 border border-gray-200 rounded-lg p-4 hover:border-purple-300 transition-colors shadow-sm">
-                          <input
-                            type="checkbox"
-                            id={`webinar-${webinar.id}`}
-                            name={`webinar-${webinar.id}`}
-                            checked={formData.webinarDates.includes(webinar.id)}
-                            onChange={handleChange}
-                            className="h-5 w-5 text-purple-600 focus:ring-purple-500 border-gray-300 bg-white rounded"
-                          />
-                          <label htmlFor={`webinar-${webinar.id}`} className="flex-1">
-                            <div className="font-medium text-gray-900">{webinar.date}</div>
-                            <div className="text-sm text-purple-600">{webinar.time}</div>
+                    <div className="flex flex-col md:flex-row gap-6 items-start">
+                      {/* Calendar */}
+                      <div className="border border-gray-200 rounded-xl overflow-hidden shadow-sm">
+                        <Calendar
+                          mode="single"
+                          selected={selectedDate}
+                          onSelect={(date) => {
+                            setSelectedDate(date);
+                            setFormData(prev => ({
+                              ...prev,
+                              sessionDate: date
+                                ? date.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })
+                                : '',
+                            }));
+                          }}
+                          disabled={{ before: new Date() }}
+                        />
+                      </div>
+
+                      {/* Time + summary */}
+                      <div className="flex-1 space-y-4">
+                        <div>
+                          <label htmlFor="sessionTime" className="block text-sm font-medium text-gray-600 mb-2">
+                            Preferred Time <span className="text-red-500">*</span>
                           </label>
+                          <select
+                            id="sessionTime"
+                            name="sessionTime"
+                            value={formData.sessionTime}
+                            onChange={handleChange}
+                            className="w-full bg-white border border-gray-300 rounded-lg px-4 py-3 text-gray-900 focus:outline-none focus:ring-2 focus:ring-purple-600 focus:border-transparent"
+                          >
+                            <option value="">Select a time</option>
+                            {timeSlots.map(slot => (
+                              <option key={slot} value={slot}>{slot}</option>
+                            ))}
+                          </select>
                         </div>
-                      ))}
+
+                        {(formData.sessionDate || formData.sessionTime) && (
+                          <div className="bg-purple-50 border border-purple-200 rounded-lg p-4">
+                            <p className="text-xs font-medium text-purple-500 uppercase tracking-wide mb-1">Your selection</p>
+                            {formData.sessionDate && (
+                              <p className="text-sm font-semibold text-gray-900">{formData.sessionDate}</p>
+                            )}
+                            {formData.sessionTime && (
+                              <p className="text-sm text-purple-600">{formData.sessionTime}</p>
+                            )}
+                          </div>
+                        )}
+                      </div>
                     </div>
                   </div>
 
