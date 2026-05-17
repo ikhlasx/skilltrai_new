@@ -144,19 +144,16 @@ export default function SkillsCatalog({
             >
               <meta itemProp="position" content={String(index + 1)} />
               <Card
-                asChild
                 className={cn(
                   "bg-card border-border rounded-[var(--radius)] h-full transition-all",
                   "hover:shadow-sm hover:-translate-y-0.5",
                   "focus-within:shadow-sm"
                 )}
+                aria-labelledby={`${skill.id}-title`}
+                itemScope
+                itemProp="item"
+                itemType="https://schema.org/Thing"
               >
-                <article
-                  aria-labelledby={`${skill.id}-title`}
-                  itemScope
-                  itemProp="item"
-                  itemType="https://schema.org/Thing"
-                >
                   <CardHeader className="flex flex-row items-start gap-4">
                     <span
                       aria-hidden="true"
@@ -210,7 +207,6 @@ export default function SkillsCatalog({
                       </Link>
                     </Button>
                   </CardFooter>
-                </article>
               </Card>
             </li>
           ))}
