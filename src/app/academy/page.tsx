@@ -34,7 +34,7 @@ export default function AcademyPage() {
     () => [
       { label: "About", href: "/about" },
       { label: "Academy", href: "/academy" },
-      { label: "Workplace", href: "/#workplace" },
+      { label: "Careers", href: "/careers" },
       { label: "Trainers", href: "/trainers" },
     ],
     []

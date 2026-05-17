@@ -48,7 +48,7 @@ export default function AboutPage() {
     () => [
       { label: "About", href: "/about" },
       { label: "Programs", href: "/programs" },
-      { label: "Workplace", href: "/#workplace" },
+      { label: "Careers", href: "/careers" },
       { label: "Events", href: "/events" },
     ],
     []
@@ -198,10 +198,14 @@ export default function AboutPage() {
                 We don't believe in one-size-fits-all learning. We identify individual talent first, then design practical, mentor-driven training paths that turn students into confident freelance trainers.
               </p>
             </div>
-            <div className="relative aspect-video rounded-lg overflow-hidden bg-gradient-to-br from-purple-100 to-pink-100">
-              <div className="absolute inset-0 flex items-center justify-center">
-                <BookOpen className="w-24 h-24 text-purple-400 opacity-50" />
-              </div>
+            <div className="relative aspect-video rounded-lg overflow-hidden border border-border">
+              <Image
+                src="/about_intro.png"
+                alt="Skilltrai Mission & Vision"
+                fill
+                className="object-cover"
+                sizes="(max-width: 768px) 100vw, 50vw"
+              />
             </div>
           </div>
         </div>
@@ -287,10 +291,14 @@ export default function AboutPage() {
                 </p>
               </div>
             </div>
-            <div className="relative aspect-square rounded-lg overflow-hidden bg-gradient-to-br from-purple-100 to-pink-100">
-              <div className="absolute inset-0 flex items-center justify-center">
-                <Sparkles className="w-32 h-32 text-purple-400 opacity-50" />
-              </div>
+            <div className="relative aspect-square rounded-lg overflow-hidden border border-border">
+              <Image
+                src="/about_journey.png"
+                alt="Inspiring Journey of Skilltrai's Growth"
+                fill
+                className="object-cover"
+                sizes="(max-width: 768px) 100vw, 50vw"
+              />
             </div>
           </div>
         </div>
@@ -324,10 +332,14 @@ export default function AboutPage() {
                 </Button>
               </div>
             </div>
-            <div className="relative aspect-video rounded-lg overflow-hidden bg-gradient-to-br from-green-100 to-blue-100">
-              <div className="absolute inset-0 flex items-center justify-center">
-                <Heart className="w-24 h-24 text-green-400 opacity-50" />
-              </div>
+            <div className="relative aspect-video rounded-lg overflow-hidden border border-border">
+              <Image
+                src="/about_success.png"
+                alt="Your Path to Success"
+                fill
+                className="object-cover"
+                sizes="(max-width: 768px) 100vw, 50vw"
+              />
             </div>
           </div>
         </div>
@@ -337,10 +349,14 @@ export default function AboutPage() {
       <section className="container py-12 md:py-16 lg:py-20">
         <div className="max-w-6xl mx-auto">
           <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
-            <div className="relative aspect-video rounded-lg overflow-hidden bg-gradient-to-br from-blue-100 to-purple-100">
-              <div className="absolute inset-0 flex items-center justify-center">
-                <Target className="w-24 h-24 text-blue-400 opacity-50" />
-              </div>
+            <div className="relative aspect-video rounded-lg overflow-hidden border border-border">
+              <Image
+                src="/about_why_choose.png"
+                alt="Why Choose Skilltrai"
+                fill
+                className="object-cover"
+                sizes="(max-width: 768px) 100vw, 50vw"
+              />
             </div>
             <div className="space-y-6">
               <div>

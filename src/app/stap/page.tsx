@@ -31,7 +31,7 @@ export default function STAPPage() {
     () => [
       { label: "About", href: "/about" },
       { label: "Programs", href: "/programs" },
-      { label: "Workplace", href: "/#workplace" },
+      { label: "Careers", href: "/careers" },
       { label: "Events", href: "/events" },
     ],
     []

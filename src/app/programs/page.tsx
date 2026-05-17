@@ -49,7 +49,7 @@ export default function ProgramsPage() {
     () => [
       { label: "About", href: "/about" },
       { label: "Programs", href: "/programs" },
-      { label: "Workplace", href: "/#workplace" },
+      { label: "Careers", href: "/careers" },
       { label: "Events", href: "/events" },
     ],
     []
@@ -337,9 +337,16 @@ export default function ProgramsPage() {
                 </span>
               </div>
             </div>
-            <div className="relative aspect-video rounded-lg overflow-hidden bg-gradient-to-br from-purple-100 to-pink-100">
-              <div className="absolute inset-0 flex items-center justify-center">
-                <PlayCircle className="w-24 h-24 text-purple-400 opacity-50" />
+            <div className="relative aspect-video rounded-lg overflow-hidden border border-border group cursor-pointer">
+              <Image
+                src="/virtual_learning.png"
+                alt="Skilltrai Virtual Learning Experience"
+                fill
+                className="object-cover transition-transform duration-500 group-hover:scale-105"
+                sizes="(max-width: 768px) 100vw, 50vw"
+              />
+              <div className="absolute inset-0 bg-black/30 flex items-center justify-center transition-colors group-hover:bg-black/40">
+                <PlayCircle className="w-20 h-20 text-white opacity-85 drop-shadow-md hover:scale-110 transition-transform" />
               </div>
             </div>
           </div>
@@ -350,10 +357,14 @@ export default function ProgramsPage() {
       <section className="container py-12 md:py-16 lg:py-20 bg-gradient-to-br from-purple-50 to-pink-50 rounded-lg">
         <div className="max-w-6xl mx-auto">
           <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
-            <div className="relative aspect-square rounded-lg overflow-hidden bg-gradient-to-br from-purple-200 to-pink-200">
-              <div className="absolute inset-0 flex items-center justify-center">
-                <GraduationCap className="w-32 h-32 text-purple-400 opacity-50" />
-              </div>
+            <div className="relative aspect-square rounded-lg overflow-hidden border border-border">
+              <Image
+                src="/trainer_pathway.png"
+                alt="From Learner to Skilltrainer"
+                fill
+                className="object-cover"
+                sizes="(max-width: 768px) 100vw, 50vw"
+              />
             </div>
             <div className="space-y-6">
               <div>
@@ -409,8 +420,20 @@ export default function ProgramsPage() {
                 key={event.id}
                 className="bg-card border border-border rounded-lg overflow-hidden hover:shadow-lg transition-all duration-300"
               >
-                <div className="h-48 bg-gradient-to-br from-purple-100 to-pink-100 flex items-center justify-center">
-                  <Calendar className="w-16 h-16 text-purple-400 opacity-50" />
+                <div className="relative h-48 overflow-hidden">
+                  <Image
+                    src={
+                      event.image === "bootcamp"
+                        ? "/event_bootcamp.png"
+                        : event.image === "workshop"
+                        ? "/event_workshop.png"
+                        : "/event_onboarding.png"
+                    }
+                    alt={event.title}
+                    fill
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                  />
                 </div>
                 <div className="p-6 space-y-3">
                   <div className="text-sm font-medium text-purple-600">

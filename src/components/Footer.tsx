@@ -199,6 +199,12 @@ export default function Footer({
                   Programs
                 </Link>
                 <Link
+                  href="/careers"
+                  className="block text-foreground/70 hover:text-purple-600 transition-colors"
+                >
+                  Careers
+                </Link>
+                <Link
                   href="/events"
                   className="block text-foreground/70 hover:text-purple-600 transition-colors"
                 >

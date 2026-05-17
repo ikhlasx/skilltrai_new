@@ -69,7 +69,7 @@ export default function Page() {
     () => [
       { label: "About", href: "/about" },
       { label: "Programs", href: "/programs" },
-      { label: "Workplace", href: "#workplace" },
+      { label: "Careers", href: "/careers" },
       { label: "Events", href: "/events" },
     ],
     []
@@ -136,10 +136,7 @@ export default function Page() {
         />
       </section>
 
-      {/* Social Proof */}
-      <section id="social" ref={sections.social} className="container py-8 md:py-12 lg:py-16">
-        <SocialProofSection onCtaClick={handleSocialCta} />
-      </section>
+
 
       {/* FAQs */}
       <section id="faq" ref={sections.faq} className="container py-8 md:py-12 lg:py-16">
