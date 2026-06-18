@@ -1,51 +1,33 @@
 "use client";
 
-import * as React from "react";
+import React, { useEffect, useCallback, useMemo } from "react";
 import { useRouter } from "next/navigation";
-import Image from "next/image";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import {
-  Brain,
-  BarChart3,
-  TrendingUp,
-  Palette,
-  Video,
-  Bot,
-  Users,
-  BookOpen,
-  GraduationCap,
-  Calendar,
-  CheckCircle2,
-  ArrowRight,
-  PlayCircle,
-  Award,
-  Target,
-} from "lucide-react";
+import { ProgramsShaderBackground } from "@/components/ProgramsShaderBackground";
+import { Sora, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import { Palette, Video, Code, ShieldCheck, ChevronRight, Building, Briefcase, GraduationCap, Coins, Layers, Award, Search, FileText, ArrowRight, Brain, Zap, Lightbulb, User } from "lucide-react";
+
+const sora = Sora({ subsets: ["latin"], weight: ["400", "600", "700", "800"] });
+const plusJakarta = Plus_Jakarta_Sans({ subsets: ["latin"], weight: ["400", "500"] });
+const jetbrains = JetBrains_Mono({ subsets: ["latin"], weight: ["500"] });
 
 export default function ProgramsPage() {
   const router = useRouter();
-  const [activeCategory, setActiveCategory] = React.useState("all");
 
-  const handleRegister = React.useCallback(() => {
+  const handleRegister = useCallback(() => {
     router.push("/register");
   }, [router]);
 
-  const handleJoinStap = React.useCallback(() => {
+  const handleJoinStap = useCallback(() => {
     router.push("/stap");
   }, [router]);
 
-  const handleBecomeTrainer = React.useCallback(() => {
+  const handleBecomeTrainer = useCallback(() => {
     router.push("/events");
   }, [router]);
 
-  const handleApplyPrograms = React.useCallback(() => {
-    router.push("/register");
-  }, [router]);
-
-  const navItems = React.useMemo(
+  const navItems = useMemo(
     () => [
       { label: "About", href: "/about" },
       { label: "Programs", href: "/programs" },
@@ -55,440 +37,209 @@ export default function ProgramsPage() {
     []
   );
 
-  const categories = [
-    { id: "all", label: "All Programs" },
-    { id: "skill-discovery", label: "Skill Discovery Programs" },
-    { id: "freelance", label: "Freelance Programs" },
-    { id: "ai-tech", label: "AI & Tech Programs" },
-    { id: "trainer-pathway", label: "Trainer Pathway" },
-  ];
+  useEffect(() => {
+    // Subtle scroll reveal logic
+    const observerOptions = {
+      threshold: 0.1
+    };
 
-  const programs = [
-    {
-      id: "ai-ml-foundations",
-      title: "AI & Machine Learning Foundations",
-      description:
-        "Learn core AI concepts, real-world use cases, and hands-on projects designed to prepare you for freelance and trainer roles.",
-      category: "ai-tech",
-      icon: Brain,
-      color: "bg-purple-100",
-      iconColor: "text-purple-600",
-      trainers: ["Ikhlas", "Akshay"],
-    },
-    {
-      id: "data-analytics",
-      title: "Data Analytics & Visualization",
-      description:
-        "Turn raw data into insights using real business datasets and analytics tools used in the industry.",
-      category: "ai-tech",
-      icon: BarChart3,
-      color: "bg-blue-100",
-      iconColor: "text-blue-600",
-      trainers: ["Fuad", "Afnan"],
-    },
-    {
-      id: "digital-marketing",
-      title: "Digital Marketing & Growth",
-      description:
-        "Master performance marketing, branding, and analytics with practical campaigns and real client simulations.",
-      category: "freelance",
-      icon: TrendingUp,
-      color: "bg-green-100",
-      iconColor: "text-green-600",
-      trainers: ["Ajvad", "Hanoon"],
-    },
-    {
-      id: "ui-ux-design",
-      title: "UI/UX Design",
-      description:
-        "Design user-centric digital experiences with hands-on design sprints and portfolio-building projects.",
-      category: "freelance",
-      icon: Palette,
-      color: "bg-pink-100",
-      iconColor: "text-pink-600",
-      trainers: ["Shareef", "Jasim"],
-    },
-    {
-      id: "video-editing",
-      title: "Video Editing & Content Creation",
-      description:
-        "Learn industry-standard editing workflows and content strategies to monetize creative skills.",
-      category: "freelance",
-      icon: Video,
-      color: "bg-orange-100",
-      iconColor: "text-orange-600",
-      trainers: ["Ikhlas", "Akshay"],
-    },
-    {
-      id: "ai-robotics",
-      title: "AI Robotics & Emerging Tech",
-      description:
-        "Explore robotics, automation, and AI-powered systems through practical labs and demos.",
-      category: "ai-tech",
-      icon: Bot,
-      color: "bg-indigo-100",
-      iconColor: "text-indigo-600",
-      trainers: ["Fuad", "Afnan"],
-    },
-    {
-      id: "skill-discovery-bootcamp",
-      title: "Skill Discovery Bootcamp",
-      description:
-        "Identify your strengths, map your learning path, and discover which skills align with your interests and career goals.",
-      category: "skill-discovery",
-      icon: Target,
-      color: "bg-yellow-100",
-      iconColor: "text-yellow-600",
-      trainers: ["Ajvad", "Hanoon"],
-    },
-    {
-      id: "trainer-certification",
-      title: "Skilltrainer Certification Program",
-      description:
-        "Complete your journey from learner to certified trainer. Get certified, start teaching, and earn while you study.",
-      category: "trainer-pathway",
-      icon: Award,
-      color: "bg-purple-100",
-      iconColor: "text-purple-600",
-      trainers: ["Shareef", "Jasim"],
-    },
-  ];
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('opacity-100', 'translate-y-0');
+          entry.target.classList.remove('opacity-0', 'translate-y-10');
+        }
+      });
+    }, observerOptions);
 
-  const events = [
-    {
-      id: "skill-discovery-bootcamp",
-      title: "Skill Discovery Bootcamp",
-      description: "Hands-on sessions to identify your strengths and map your learning path.",
-      date: "January 22, 2025",
-      image: "bootcamp",
-    },
-    {
-      id: "ai-freelancing-workshop",
-      title: "AI & Freelancing Workshop",
-      description: "Learn how to convert skills into freelance income using AI tools.",
-      date: "February 15, 2025",
-      image: "workshop",
-    },
-    {
-      id: "trainer-onboarding",
-      title: "Trainer Onboarding Session",
-      description: "Exclusive sessions for students entering the Skilltrainer Community.",
-      date: "March 10, 2025",
-      image: "onboarding",
-    },
-  ];
+    const sections = document.querySelectorAll('section.reveal-section');
+    sections.forEach(section => {
+      section.classList.add('transition-all', 'duration-700', 'opacity-0', 'translate-y-10');
+      observer.observe(section);
+    });
 
-  const filteredPrograms =
-    activeCategory === "all"
-      ? programs
-      : programs.filter((p) => p.category === activeCategory);
+    return () => {
+      sections.forEach(section => observer.unobserve(section));
+    };
+  }, []);
 
   return (
-    <main className="min-h-dvh bg-background text-foreground">
-      <Navigation
-        navItems={navItems}
-        onRegister={handleRegister}
-        onJoinStap={handleJoinStap}
-        onBecomeTrainer={handleBecomeTrainer}
-      />
+    <div className={`min-h-dvh bg-[#131315] text-[#e5e1e4] overflow-x-hidden selection:bg-[#d2bbff]/30 ${plusJakarta.className}`}>
+      <ProgramsShaderBackground />
+      
+      <div className="relative z-10">
+        {/* We keep the global navigation */}
+        <Navigation
+          navItems={navItems}
+          onRegister={handleRegister}
+          onJoinStap={handleJoinStap}
+          onBecomeTrainer={handleBecomeTrainer}
+        />
 
-      {/* Hero Section */}
-      <section className="container py-12 md:py-16 lg:py-20">
-        <div className="text-center max-w-4xl mx-auto">
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight mb-6">
-            Explore <span className="text-purple-600">Skilltrai Programs</span>
-          </h1>
-          <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">
-            Discover industry-ready programs designed to help students discover their skills, become AI-first freelancers, and grow into certified trainers—while still studying.
-          </p>
-        </div>
-      </section>
-
-      {/* Program Category Tabs */}
-      <section className="container py-6 md:py-8">
-        <div className="max-w-6xl mx-auto">
-          <div className="flex flex-wrap items-center justify-center gap-2 md:gap-4 border-b border-border pb-4">
-            {categories.map((category) => (
-              <button
-                key={category.id}
-                onClick={() => setActiveCategory(category.id)}
-                className={`
-                  px-4 py-2 text-sm md:text-base font-medium transition-colors
-                  ${
-                    activeCategory === category.id
-                      ? "text-purple-600 border-b-2 border-purple-600"
-                      : "text-muted-foreground hover:text-foreground"
-                  }
-                `}
-              >
-                {category.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Program Cards Grid */}
-      <section className="container py-8 md:py-12 lg:py-16">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-            {filteredPrograms.map((program) => {
-              const Icon = program.icon;
-              return (
-                <div
-                  key={program.id}
-                  className="group relative bg-card border border-border rounded-lg overflow-hidden hover:shadow-lg transition-all duration-300"
-                >
-                  <div className={`${program.color} h-48 flex items-center justify-center relative overflow-hidden`}>
-                    <Icon className={`w-16 h-16 ${program.iconColor} z-10`} />
-                    <div className="absolute inset-0 bg-gradient-to-br from-white/20 to-transparent" />
-                  </div>
-                  <div className="p-6 space-y-4">
-                    <h3 className="text-xl font-bold text-foreground group-hover:text-purple-600 transition-colors">
-                      {program.title}
-                    </h3>
-                    <p className="text-sm text-muted-foreground leading-relaxed">
-                      {program.description}
-                    </p>
-                    {program.trainers && program.trainers.length > 0 && (
-                      <div className="pt-2 border-t border-border">
-                        <div className="flex items-center gap-2 mb-2">
-                          <Users className="w-4 h-4 text-purple-600" />
-                          <span className="text-xs font-medium text-foreground">Expert Trainers:</span>
-                        </div>
-                        <div className="flex flex-wrap gap-2">
-                          {program.trainers.map((trainer, idx) => (
-                            <Badge
-                              key={idx}
-                              variant="secondary"
-                              className="text-xs bg-purple-50 text-purple-700 border-purple-200"
-                            >
-                              {trainer}
-                            </Badge>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      className="text-purple-600 hover:text-purple-700 p-0"
-                    >
-                      Learn More <ArrowRight className="w-4 h-4 ml-1" />
-                    </Button>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* Program Outcome Metrics Section */}
-      <section className="container py-12 md:py-16 lg:py-20 bg-card rounded-lg">
-        <div className="max-w-6xl mx-auto">
-          <div className="grid md:grid-cols-3 gap-8 text-center">
-            <div>
-              <div className="text-4xl md:text-5xl font-bold text-purple-600 mb-3">
-                60+
-              </div>
-              <div className="text-base md:text-lg text-muted-foreground">
-                Practical Modules
-              </div>
+        <main className="pt-32 pb-32 px-5 space-y-24 max-w-lg mx-auto md:max-w-4xl lg:max-w-6xl">
+          
+          {/* Hero Section */}
+          <section className="reveal-section text-center space-y-6">
+            <div className={`inline-block ${jetbrains.className} text-[#d2bbff] border border-[#d2bbff]/20 px-4 py-1 rounded-full bg-[#d2bbff]/5 uppercase tracking-widest mb-4 text-sm font-medium`}>
+              The Freelance Academy
             </div>
-            <div>
-              <div className="text-4xl md:text-5xl font-bold text-purple-600 mb-3">
-                120+
-              </div>
-              <div className="text-base md:text-lg text-muted-foreground">
-                Real-World Projects & Assignments
-              </div>
-            </div>
-            <div>
-              <div className="text-4xl md:text-5xl font-bold text-purple-600 mb-3">
-                AI-First
-              </div>
-              <div className="text-base md:text-lg text-muted-foreground">
-                Curriculum Built for 21st Century Skills
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Virtual Learning Experience Section */}
-      <section className="container py-12 md:py-16 lg:py-20">
-        <div className="max-w-6xl mx-auto">
-          <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
-            <div className="space-y-6">
-              <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight">
-                Skilltrai <span className="text-purple-600">Virtual Learning Experience</span>
-              </h2>
-              <p className="text-base md:text-lg text-foreground/90 leading-relaxed">
-                Experience Skilltrai's blended learning model combining live sessions, recorded modules, mentor guidance, and community learning—all accessible from anywhere.
-              </p>
-              <p className="text-base md:text-lg text-foreground/90 leading-relaxed">
-                Our programs are designed to be flexible, practical, and outcome-driven.
-              </p>
-              <div className="flex items-center gap-3 pt-4">
-                <PlayCircle className="w-6 h-6 text-purple-600" />
-                <span className="text-sm font-medium text-purple-600">
-                  Watch Virtual Tour
-                </span>
-              </div>
-            </div>
-            <div className="relative aspect-video rounded-lg overflow-hidden border border-border group cursor-pointer">
-              <Image
-                src="/virtual_learning.png"
-                alt="Skilltrai Virtual Learning Experience"
-                fill
-                className="object-cover transition-transform duration-500 group-hover:scale-105"
-                sizes="(max-width: 768px) 100vw, 50vw"
+            <h1 className={`${sora.className} text-4xl md:text-5xl lg:text-7xl font-bold text-[#e5e1e4] leading-tight tracking-tight`}>
+              AI isn't the future. <br className="hidden md:block"/>
+              <span className="text-[#d2bbff] italic">It's Already Working for Us.</span>
+            </h1>
+            <p className="text-base md:text-xl text-[#ccc3d8] max-w-2xl mx-auto">
+              Ready to Build Your AI Agent? Applications Open.
+            </p>
+            <div className="relative group mt-8 md:mt-12 max-w-2xl mx-auto">
+              <img 
+                alt="Skilltrai illustration" 
+                className="w-full h-auto rounded-2xl md:rounded-3xl shadow-2xl" 
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCRjq3XQzlYHgEZ1GR-EUNGZyGz-WzJgHmwh4x-3ch_9NPsycOQCnKI0tTNbBaFYDOnKYfzwoph4ntfq7bX8mbCPdnfg9e1qw5y3E7kHXVHujNrsIuK4tcMwOK67-cD6NAUa0wm75-jNyrzje4HJqWJEbgQoieYZTC0O_MUYj4kCAuOgbY_PZzqDUh1lGPqLIO7h6ZKqlOsvTD0J93awOEOHWusZqo_zMJ6-Kc7Oe-KwOY1kX2N0uLZY36ut-m8le3_DFgSLMPsLug"
+                loading="lazy"
               />
-              <div className="absolute inset-0 bg-black/30 flex items-center justify-center transition-colors group-hover:bg-black/40">
-                <PlayCircle className="w-20 h-20 text-white opacity-85 drop-shadow-md hover:scale-110 transition-transform" />
-              </div>
+              <div className="absolute inset-0 bg-gradient-to-t from-[#131315] to-transparent opacity-40 rounded-2xl md:rounded-3xl"></div>
             </div>
-          </div>
-        </div>
-      </section>
+          </section>
 
-      {/* Trainer Pathway Highlight Section */}
-      <section className="container py-12 md:py-16 lg:py-20 bg-gradient-to-br from-purple-50 to-pink-50 rounded-lg">
-        <div className="max-w-6xl mx-auto">
-          <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
-            <div className="relative aspect-square rounded-lg overflow-hidden border border-border">
-              <Image
-                src="/trainer_pathway.png"
-                alt="From Learner to Skilltrainer"
-                fill
-                className="object-cover"
-                sizes="(max-width: 768px) 100vw, 50vw"
-              />
-            </div>
-            <div className="space-y-6">
-              <div>
-                <Badge className="mb-4 bg-purple-600 text-white">
-                  Key Differentiator
-                </Badge>
-                <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight mb-4">
-                  From Learner to <span className="text-purple-600">Skilltrainer</span>
+          {/* Specializations Section */}
+          <section className="reveal-section w-full max-w-3xl mx-auto rounded-[32px] overflow-hidden shadow-2xl flex flex-col">
+
+
+            {/* Bottom Dark Half */}
+            <div className="bg-[#1c1c1e] px-6 py-16 flex flex-col items-center bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] bg-opacity-20 relative border-t border-white/10">
+              <div className="absolute inset-0 bg-gradient-to-b from-[#1c1c1e] to-[#131315] opacity-90"></div>
+              
+              <div className="relative z-10 flex flex-col items-center w-full">
+                <p className={`${plusJakarta.className} text-[#ccc3d8] text-base md:text-lg mb-2 text-center`}>Choose your specialization.</p>
+                <h2 className={`${sora.className} text-3xl md:text-5xl font-bold text-[#e5e1e4] mb-12 text-center tracking-tight leading-tight`}>
+                  Every Role Gets <br /> An AI Superpower.
                 </h2>
-              </div>
-              <p className="text-base md:text-lg text-foreground/90 leading-relaxed">
-                Skilltrai is not just about learning skills—it's about becoming a trainer and earning from your expertise.
-              </p>
-              <p className="text-base md:text-lg text-foreground/90 leading-relaxed">
-                After successful course completion, eligible students can enter the Skilltrainer Pathway, receive certification, and start teaching or freelancing within the Skilltrai ecosystem.
-              </p>
-              <ul className="space-y-3 pt-4">
-                <li className="flex items-start gap-3">
-                  <CheckCircle2 className="w-5 h-5 text-purple-600 shrink-0 mt-1" />
-                  <span className="text-base text-foreground/90">
-                    Guaranteed ₹5,000 on successful completion
-                  </span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <CheckCircle2 className="w-5 h-5 text-purple-600 shrink-0 mt-1" />
-                  <span className="text-base text-foreground/90">
-                    Opportunity to earn ₹15,000+ per month
-                  </span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <CheckCircle2 className="w-5 h-5 text-purple-600 shrink-0 mt-1" />
-                  <span className="text-base text-foreground/90">
-                    Priority access to freelance and teaching opportunities
-                  </span>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
 
-      {/* Upcoming Events & Activities Section */}
-      <section className="container py-12 md:py-16 lg:py-20">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight mb-4">
-              Workshops, Bootcamps & <span className="text-purple-600">Community Events</span>
-            </h2>
-          </div>
-          <div className="grid md:grid-cols-3 gap-6 md:gap-8">
-            {events.map((event) => (
-              <div
-                key={event.id}
-                className="bg-card border border-border rounded-lg overflow-hidden hover:shadow-lg transition-all duration-300"
-              >
-                <div className="relative h-48 overflow-hidden">
-                  <Image
-                    src={
-                      event.image === "bootcamp"
-                        ? "/event_bootcamp.png"
-                        : event.image === "workshop"
-                        ? "/event_workshop.png"
-                        : "/event_onboarding.png"
-                    }
-                    alt={event.title}
-                    fill
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
-                    sizes="(max-width: 768px) 100vw, 33vw"
-                  />
-                </div>
-                <div className="p-6 space-y-3">
-                  <div className="text-sm font-medium text-purple-600">
-                    {event.date}
+                <div className="w-full max-w-lg space-y-4">
+                  {/* Creator Box */}
+                  <div className="relative p-[1px] rounded-full bg-gradient-to-r from-gray-600 via-gray-400 to-gray-600 hover:from-[#00f4fe] hover:via-[#7c3aed] hover:to-[#fface8] transition-all duration-500 overflow-hidden cursor-pointer group">
+                    <div className="relative rounded-full bg-[#1c1b1d] w-full h-full flex flex-col items-center justify-center py-5 px-6 group-hover:bg-[#1c1b1d]/90 transition-colors">
+                      <h3 className={`${sora.className} font-bold text-lg md:text-xl text-white mb-1`}>Creators/ Designers</h3>
+                      <p className="text-[#ccc3d8] text-xs md:text-sm text-center">UI/UX, Graphic Design, Branding for AI Agents</p>
+                    </div>
                   </div>
-                  <h3 className="text-xl font-bold text-foreground">
-                    {event.title}
-                  </h3>
-                  <p className="text-sm text-muted-foreground">
-                    {event.description}
-                  </p>
+
+                  {/* Video Editor Box */}
+                  <div className="relative p-[1px] rounded-full bg-gradient-to-r from-gray-600 via-gray-400 to-gray-600 hover:from-[#fface8] hover:via-[#7c3aed] hover:to-[#d2bbff] transition-all duration-500 overflow-hidden cursor-pointer group">
+                    <div className="relative rounded-full bg-[#1c1b1d] w-full h-full flex flex-col items-center justify-center py-5 px-6 group-hover:bg-[#1c1b1d]/90 transition-colors">
+                      <h3 className={`${sora.className} font-bold text-lg md:text-xl text-white mb-1`}>Video Editors</h3>
+                      <p className="text-[#ccc3d8] text-xs md:text-sm text-center">Motion Graphics, Video Production for AI Content</p>
+                    </div>
+                  </div>
+
+                  {/* Programmers Box */}
+                  <div className="relative p-[1px] rounded-full bg-gradient-to-r from-gray-600 via-gray-400 to-gray-600 hover:from-[#d2bbff] hover:via-[#7c3aed] hover:to-[#00f4fe] transition-all duration-500 overflow-hidden cursor-pointer group">
+                    <div className="relative rounded-full bg-[#1c1b1d] w-full h-full flex flex-col items-center justify-center py-5 px-6 group-hover:bg-[#1c1b1d]/90 transition-colors">
+                      <h3 className={`${sora.className} font-bold text-lg md:text-xl text-white mb-1`}>Programmers</h3>
+                      <p className="text-[#ccc3d8] text-xs md:text-sm text-center">Web, App & Software Development</p>
+                    </div>
+                  </div>
+
+                  {/* Cyber Security Box */}
+                  <div className="relative p-[1px] rounded-full bg-gradient-to-r from-gray-600 via-gray-400 to-gray-600 hover:from-[#ffb4ab] hover:via-[#7c3aed] hover:to-[#fface8] transition-all duration-500 overflow-hidden cursor-pointer group">
+                    <div className="relative rounded-full bg-[#1c1b1d] w-full h-full flex flex-col items-center justify-center py-5 px-6 group-hover:bg-[#1c1b1d]/90 transition-colors">
+                      <h3 className={`${sora.className} font-bold text-lg md:text-xl text-white mb-1`}>Cyber Security</h3>
+                      <p className="text-[#ccc3d8] text-xs md:text-sm text-center">AI Security, Data Protection, Ethical Hacking</p>
+                    </div>
+                  </div>
                 </div>
               </div>
-            ))}
-          </div>
-          <div className="text-center mt-8">
-            <Button
-              variant="outline"
-              size="lg"
-              className="border-purple-600 text-purple-600 hover:bg-purple-50"
-            >
-              View All Events
-            </Button>
-          </div>
-        </div>
-      </section>
-
-      {/* Call-to-Action Banner */}
-      <section className="container py-12 md:py-16 lg:py-20">
-        <div className="max-w-6xl mx-auto">
-          <div className="bg-gradient-to-r from-purple-600 to-purple-800 rounded-2xl p-8 md:p-12 text-center text-white relative overflow-hidden">
-            <div className="relative z-10">
-              <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold mb-4">
-                Ready to Start Your Skilltrai Journey?
-              </h2>
-              <p className="text-lg md:text-xl mb-8 text-purple-100">
-                Join a growing community of students, freelancers, and trainers shaping the future of work.
-              </p>
-              <Button
-                onClick={handleApplyPrograms}
-                size="lg"
-                className="bg-white text-purple-600 hover:bg-purple-50 font-semibold"
-              >
-                Apply for Programs
-              </Button>
             </div>
-            {/* Decorative elements */}
-            <div className="absolute top-0 left-0 w-32 h-32 bg-white/10 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2" />
-            <div className="absolute bottom-0 right-0 w-40 h-40 bg-white/10 rounded-full blur-3xl translate-x-1/2 translate-y-1/2" />
-          </div>
-        </div>
-      </section>
+          </section>
 
-      <Footer />
-    </main>
+          {/* Curriculum */}
+          <section className="reveal-section space-y-8 max-w-4xl mx-auto">
+            <div className="flex items-center gap-4">
+              <div className="h-px flex-1 bg-white/10"></div>
+              <h2 className={`${sora.className} text-2xl md:text-4xl font-semibold text-[#e5e1e4] shrink-0`}>What You'll Learn</h2>
+              <div className="h-px flex-1 bg-white/10"></div>
+            </div>
+            
+            <div className="programs-glass-panel rounded-2xl md:rounded-3xl divide-y divide-white/5 border border-white/10">
+              {[
+                "Foundations of Agentic AI",
+                "Prompt Engineering & AI Workflows",
+                "Building AI Agents for Business",
+                "Content Automation & Branding",
+                "Data Analytics & BI",
+                "Cybersecurity & AI Safety",
+                "Team Projects & Portfolio",
+                "Decentralized Business Systems"
+              ].map((module, index) => (
+                <div key={index} className="p-5 md:p-6 flex gap-4 md:gap-6 items-center group cursor-pointer hover:bg-white/5 transition-colors">
+                  <span className={`${jetbrains.className} text-[#d2bbff] w-8 font-medium`}>0{index + 1}</span>
+                  <span className="text-[#e5e1e4] text-base md:text-lg">{module}</span>
+                  <ChevronRight className="w-5 h-5 ml-auto text-[#ccc3d8] opacity-0 group-hover:opacity-100 transition-opacity" />
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* Benefits Section */}
+          <section className="reveal-section space-y-8 relative max-w-4xl mx-auto">
+            <div className="absolute -top-12 -right-12 w-64 h-64 bg-[#7c3aed]/10 blur-[100px] rounded-full -z-10"></div>
+            <h2 className={`${sora.className} text-3xl md:text-4xl font-bold text-[#e5e1e4] text-center md:text-left`}>What You'll Get</h2>
+            
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {[
+                { icon: Building, text: "Industry-Standard Internship" },
+                { icon: Briefcase, text: "Work on Real Business Projects" },
+                { icon: GraduationCap, text: "Mentorship from Industry Pros" },
+                { icon: Coins, text: "AI Tool Credits for Testing" },
+                { icon: Layers, text: "Premium Software Access" },
+                { icon: Award, text: "Employer-Valued Portfolio" }
+              ].map((benefit, index) => {
+                const Icon = benefit.icon;
+                return (
+                  <div key={index} className="flex items-center gap-4 p-5 programs-glass-panel rounded-xl hover:bg-white/5 transition-colors">
+                    <div className="p-3 bg-[#d2bbff]/10 rounded-lg">
+                      <Icon className="w-6 h-6 text-[#d2bbff]" />
+                    </div>
+                    <span className="text-[#e5e1e4] text-base md:text-lg font-medium">{benefit.text}</span>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+
+          {/* Urgency/CTA */}
+          <section className="reveal-section py-16 px-6 md:px-12 rounded-3xl bg-[#7c3aed]/20 border border-[#7c3aed]/30 text-center space-y-8 relative overflow-hidden max-w-4xl mx-auto">
+            {/* AI Agent Indicator (Pulsating Ring) */}
+            <div className="absolute -top-10 -left-10 w-40 h-40 border-2 border-[#d2bbff]/40 rounded-full programs-ai-pulse hidden md:block"></div>
+            
+            <div className="space-y-3 relative z-10">
+              <h2 className={`${sora.className} text-4xl md:text-6xl font-black text-white leading-tight`}>Student Spots.</h2>
+              <p className="text-lg md:text-xl text-[#ede0ff] font-semibold">
+                Selection is 100% Skill & Portfolio Based
+              </p>
+            </div>
+            
+            <div className="space-y-2 relative z-10 bg-black/20 p-4 rounded-xl inline-block backdrop-blur-sm border border-white/5">
+              <p className="text-[#e6feff] text-base md:text-lg font-medium">Only 3 Students will be selected in Each!</p>
+              <p className={`${jetbrains.className} text-white/70 text-sm`}>Deadline: 20TH June</p>
+            </div>
+            
+            <div className="pt-4 relative z-10 max-w-sm mx-auto">
+              <a 
+                href="https://forms.gle/Dv7oy3BWRvzTfb9N9"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block w-full py-5 md:py-6 bg-gradient-to-r from-[#7c3aed] to-[#bb00a8] rounded-2xl font-semibold text-lg md:text-xl text-white shadow-[0_0_30px_rgba(124,58,237,0.4)] hover:shadow-[0_0_40px_rgba(124,58,237,0.6)] active:scale-95 transition-all duration-200"
+              >
+                Apply Now
+              </a>
+            </div>
+          </section>
+          
+        </main>
+
+        <Footer />
+      </div>
+    </div>
   );
 }
-
