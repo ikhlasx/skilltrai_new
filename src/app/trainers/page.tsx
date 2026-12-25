@@ -15,37 +15,9 @@ export default function TrainersPage() {
     router.push("/#pricing");
   }, [router]);
 
-  const handleRegister = React.useCallback(() => {
-    router.push("/#pricing");
-  }, [router]);
-
-  const handleJoinStap = React.useCallback(() => {
-    router.push("/#stap");
-  }, [router]);
-
-  const handleBecomeTrainer = React.useCallback(() => {
-    // Already on trainers page, just scroll to top
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }, []);
-
-  const navItems = React.useMemo(
-    () => [
-      { label: "About", href: "/about" },
-      { label: "Programs", href: "/programs" },
-      { label: "Careers", href: "/careers" },
-      { label: "Trainers", href: "/trainers" },
-    ],
-    []
-  );
-
   return (
     <main className="min-h-dvh bg-background text-foreground">
-      <Navigation
-        navItems={navItems}
-        onRegister={handleRegister}
-        onJoinStap={handleJoinStap}
-        onBecomeTrainer={handleBecomeTrainer}
-      />
+      <Navigation />
 
       {/* Trainers Section - Starting portion */}
       <section className="container pt-0 pb-4 md:pb-8">
