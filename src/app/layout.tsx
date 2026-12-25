@@ -1,13 +1,17 @@
 import type { Metadata } from "next";
+import { Geist_Mono, Host_Grotesk } from "next/font/google";
 import "./globals.css";
 import VisualEditsMessenger from "../visual-edits/VisualEditsMessenger";
 import ErrorReporter from "@/components/ErrorReporter";
 import Script from "next/script";
 
+const hostGrotesk = Host_Grotesk({ subsets: ["latin"], variable: "--font-host" });
+const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" });
+
 const siteUrl = "https://skilltrai.com";
-const title = "Skilltrai – Train, Earn & Freelance";
+const title = "Skilltrai – Practical AI, IoT & Team Coaching for Business";
 const description =
-  "We cultivate 21st-century technology skills among youth and guide them to become expert freelancers and professional trainers, empowering them to learn, earn, and lead in an AI-first future.";
+  "Skilltrai builds practical AI and IoT automation for growing businesses and personally coaches your team to use it. Book a free 45-minute AI audit.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -18,13 +22,12 @@ export const metadata: Metadata = {
   description,
   keywords: [
     "Skilltrai",
-    "freelancing training",
-    "AI skills",
-    "youth tech education",
-    "earn online",
-    "digital skills",
-    "professional trainers",
-    "train and earn",
+    "AI automation for business",
+    "AI consultant India",
+    "industrial IoT",
+    "WhatsApp automation",
+    "AI training for employees",
+    "AI audit",
   ],
   authors: [{ name: "Skilltrai", url: siteUrl }],
   creator: "Skilltrai",
@@ -72,7 +75,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${hostGrotesk.variable} ${geistMono.variable}`}>
       <body className="antialiased">
         <ErrorReporter />
         <Script

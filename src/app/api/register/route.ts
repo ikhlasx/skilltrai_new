@@ -1,21 +1,22 @@
-import { Resend } from 'resend';
 import { NextRequest, NextResponse } from 'next/server';
+import { escapeHtml, sendLeadEmails } from '@/lib/email';
 
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
-    const { fullName, email, phone, education, courseInterest, experience, goal, sessionDate, sessionTime } = body;
-
-    if (!process.env.RESEND_API_KEY) {
-      return NextResponse.json({ error: 'Email service not configured. Please set RESEND_API_KEY.' }, { status: 500 });
-    }
-    if (!process.env.ADMIN_EMAIL) {
-      return NextResponse.json({ error: 'Admin email not configured. Please set ADMIN_EMAIL.' }, { status: 500 });
+    if (!body.fullName || !body.email || !body.phone || !body.courseInterest || !body.sessionDate || !body.sessionTime) {
+      return NextResponse.json({ error: 'Please fill in all required fields.' }, { status: 400 });
     }
 
-    const resend = new Resend(process.env.RESEND_API_KEY);
-    const fromEmail = process.env.RESEND_FROM_EMAIL || 'onboarding@resend.dev';
-    const adminEmail = process.env.ADMIN_EMAIL;
+    const fullName = escapeHtml(body.fullName);
+    const email = escapeHtml(body.email);
+    const phone = escapeHtml(body.phone);
+    const education = escapeHtml(body.education);
+    const courseInterest = escapeHtml(body.courseInterest);
+    const experience = escapeHtml(body.experience);
+    const goal = escapeHtml(body.goal);
+    const sessionDate = escapeHtml(body.sessionDate);
+    const sessionTime = escapeHtml(body.sessionTime);
 
     const adminHtml = `
       <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;">
@@ -56,20 +57,11 @@ export async function POST(req: NextRequest) {
       </div>
     `;
 
-    await Promise.all([
-      resend.emails.send({
-        from: `Skilltrai <${fromEmail}>`,
-        to: adminEmail,
-        subject: `New Registration: ${fullName} — ${courseInterest}`,
-        html: adminHtml,
-      }),
-      resend.emails.send({
-        from: `Skilltrai <${fromEmail}>`,
-        to: email,
-        subject: 'Application Received — Skilltrai',
-        html: userHtml,
-      }),
-    ]);
+    await sendLeadEmails({
+      to: String(body.email),
+      admin: { subject: `New Registration: ${body.fullName} — ${body.courseInterest}`, html: adminHtml },
+      confirmation: { subject: 'Application Received — Skilltrai', html: userHtml },
+    });
 
     return NextResponse.json({ success: true });
   } catch (err) {

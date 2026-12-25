@@ -26,27 +26,9 @@ export default function EventsPage() {
     router.push("/register");
   }, [router]);
 
-  const handleJoinStap = React.useCallback(() => {
-    router.push("/stap");
-  }, [router]);
-
-  const handleBecomeTrainer = React.useCallback(() => {
-    router.push("/events");
-  }, [router]);
-
   const handleRegisterEvents = React.useCallback(() => {
     router.push("/register");
   }, [router]);
-
-  const navItems = React.useMemo(
-    () => [
-      { label: "About", href: "/about" },
-      { label: "Programs", href: "/programs" },
-      { label: "Careers", href: "/careers" },
-      { label: "Events", href: "/events" },
-    ],
-    []
-  );
 
   const featuredEvent = {
     title: "Skilltrai Live Virtual Learning & Trainer Orientation",
@@ -111,12 +93,7 @@ export default function EventsPage() {
 
   return (
     <main className="min-h-dvh bg-background text-foreground">
-      <Navigation
-        navItems={navItems}
-        onRegister={handleRegister}
-        onJoinStap={handleJoinStap}
-        onBecomeTrainer={handleBecomeTrainer}
-      />
+      <Navigation />
 
       {/* Hero Section */}
       <section className="container py-12 md:py-16 lg:py-20">

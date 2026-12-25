@@ -80,26 +80,9 @@ const JOB_LISTINGS: JobListing[] = [
 ];
 
 export default function CareersPage() {
-  const handleRegister = React.useCallback(() => {
-    window.location.href = "/register";
-  }, []);
-
-  const navItems = React.useMemo(
-    () => [
-      { label: "About", href: "/about" },
-      { label: "Programs", href: "/programs" },
-      { label: "Careers", href: "/careers" },
-      { label: "Events", href: "/events" },
-    ],
-    []
-  );
-
   return (
     <main className="min-h-dvh bg-background text-foreground">
-      <Navigation
-        navItems={navItems}
-        onRegister={handleRegister}
-      />
+      <Navigation />
 
       {/* Hero Banner */}
       <section className="relative overflow-hidden bg-gradient-to-br from-purple-700 via-purple-600 to-pink-500 py-20 md:py-28">

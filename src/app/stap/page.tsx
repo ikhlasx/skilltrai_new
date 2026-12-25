@@ -14,37 +14,9 @@ export default function STAPPage() {
     router.push("/register");
   }, [router]);
 
-  const handleRegister = React.useCallback(() => {
-    router.push("/register");
-  }, [router]);
-
-  const handleJoinStap = React.useCallback(() => {
-    // Already on STAP page, just scroll to top
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }, []);
-
-  const handleBecomeTrainer = React.useCallback(() => {
-    router.push("/events");
-  }, [router]);
-
-  const navItems = React.useMemo(
-    () => [
-      { label: "About", href: "/about" },
-      { label: "Programs", href: "/programs" },
-      { label: "Careers", href: "/careers" },
-      { label: "Events", href: "/events" },
-    ],
-    []
-  );
-
   return (
     <main className="min-h-dvh bg-background text-foreground">
-      <Navigation
-        navItems={navItems}
-        onRegister={handleRegister}
-        onJoinStap={handleJoinStap}
-        onBecomeTrainer={handleBecomeTrainer}
-      />
+      <Navigation />
 
       {/* STAP Section - Starting portion */}
       <section className="container pt-0 pb-4 md:pb-8">

@@ -1,205 +1,61 @@
 "use client";
 
 import * as React from "react";
-import { usePathname } from "next/navigation";
-import { Menu, MoveRight, ChevronRight } from "lucide-react";
+import Link from "next/link";
+import { Menu } from "lucide-react";
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { ButtonLink, buttonClass, wrap } from "@/components/site/ui";
+import { AUDIT_HREF, mainNav } from "@/lib/site";
 import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
-import { HoverBorderGradient } from "@/components/ui/hover-border-gradient";
-import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from "@/components/ui/sheet";
-import { Separator } from "@/components/ui/separator";
 
-type NavItem = {
-  label: string;
-  href?: string;
-};
-
-export interface NavigationProps {
-  className?: string;
-  logoHref?: string;
-  navItems?: NavItem[];
-  onRegister?: () => void;
-  onJoinStap?: () => void;
-  onBecomeTrainer?: () => void;
-}
-
-const DEFAULT_NAV: NavItem[] = [
-  { label: "About", href: "/about" },
-  { label: "Programs", href: "/programs" },
-  { label: "Careers", href: "/careers" },
-  { label: "Events", href: "/events" },
-];
-
-export default function Navigation({
-  className,
-  logoHref = "/",
-  navItems = DEFAULT_NAV,
-  onRegister,
-  onJoinStap,
-  onBecomeTrainer,
-}: NavigationProps) {
-  const pathname = usePathname();
-
-  // Determine active nav item based on current pathname
-  const getActiveNav = React.useMemo(() => {
-    // For home page, don't highlight any nav item (or highlight About if it's the first section)
-    if (pathname === "/") {
-      return null; // No nav item highlighted on home page
-    }
-
-    // For other pages, find nav item whose href matches the pathname
-    const activeItem = navItems.find((item) => {
-      if (!item.href) return false;
-      // Skip hash links for non-home pages
-      if (item.href.startsWith("#")) {
-        return false;
-      }
-      // Exact match for full paths
-      return pathname === item.href || pathname.startsWith(item.href + "/");
-    });
-
-    return activeItem?.label || null;
-  }, [pathname, navItems]);
+export default function Navigation() {
+  const [open, setOpen] = React.useState(false);
 
   return (
-    <header
-      className={cn(
-        "sticky top-0 z-50 w-full py-4",
-        className
-      )}
-      role="banner"
-    >
-      <div className="container max-w-7xl mx-auto px-6 md:px-30">
-        <div className="relative flex h-12 md:h-14 w-full items-center justify-between bg-white rounded-2xl shadow-sm border border-gray-100 px-3 md:px-4">
-          {/* Left: Logo */}
-          <a
-            href={logoHref}
-            aria-label="Skilltrai Home"
-            className="inline-flex items-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            <img
-              src="/logo.png"
-              alt="Skilltrai"
-              className="h-16 md:h-16 w-auto"
-            />
-          </a>
+    <header className="sk sticky top-0 z-50 w-full bg-ink text-white">
+      <div className={cn(wrap, "flex h-20 items-center justify-between gap-3")}>
+        <Link href="/" aria-label="Skilltrai Home" className="-ml-3 shrink-0">
+          <img src="/logo.png" alt="" width={800} height={300} className="h-14 w-auto brightness-0 invert md:h-16" />
+        </Link>
 
-          {/* Center: Primary Nav (desktop) */}
-          <nav
-            aria-label="Primary"
-            className="hidden md:flex items-center gap-3 lg:gap-4"
-          >
-            {navItems.map((item) => {
-              const isActive = getActiveNav === item.label;
-              return (
-                <a
-                  key={item.label}
-                  href={item.href ?? "#"}
-                  className={cn(
-                    "text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                    isActive
-                      ? "text-purple-500"
-                      : "text-gray-600 hover:text-gray-900"
-                  )}
-                >
-                  {item.label}
-                </a>
-              );
-            })}
+        <div className="flex items-center gap-2.5">
+          <nav aria-label="Primary" className="hidden h-[52px] items-center rounded-[7px] bg-panel px-3 lg:flex">
+            {mainNav.map((item) => (
+              <Link
+                key={item.label}
+                href={item.href}
+                className="rounded-[5px] px-3 py-2 font-label text-sm font-medium uppercase tracking-tight transition-colors hover:text-volt focus-visible:outline-2 focus-visible:outline-volt"
+              >
+                {item.label}
+              </Link>
+            ))}
           </nav>
+          <ButtonLink href={AUDIT_HREF} className="max-sm:min-h-11 max-sm:px-3 max-sm:text-[13px]">
+            Free AI Audit
+          </ButtonLink>
 
-          {/* Right: Contact Us Button */}
-          <div className="flex items-center gap-2">
-            {/* Contact Us Button (desktop) */}
-            <HoverBorderGradient
-              as="button"
-              containerClassName="hidden md:flex bg-white/20 hover:bg-purple/10 dark:bg-purple/20"
-              className="bg-white dark:bg-black text-black dark:text-white px-4 py-2 text-sm font-medium flex items-center gap-2"
-              onClick={onRegister}
-              aria-label="Contact Us"
-            >
-    
-              <span>Register</span>
-            </HoverBorderGradient>
-
-            {/* Mobile Menu */}
-            <Sheet>
-              <SheetTrigger asChild>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  aria-label="Open menu"
-                  className="rounded-full md:hidden"
-                >
-                  <Menu className="size-5" aria-hidden="true" />
-                </Button>
-              </SheetTrigger>
-              <SheetContent side="right" className="w-[320px] p-0">
-                <SheetHeader className="px-4 pb-2 pt-4">
-                  <SheetTitle>
-                    <span className="inline-flex items-center gap-2">
-                      <img
-                        src="/logo.png"
-                        alt="Skilltrai"
-                        className="h-14 w-auto"
-                      />
-                    </span>
-                  </SheetTitle>
-                </SheetHeader>
-                <Separator />
-                <div className="flex flex-col gap-1 p-2">
-                  <nav aria-label="Mobile Primary" className="flex flex-col">
-                    {navItems.map((item) => {
-                      const isActive = getActiveNav === item.label;
-                      return (
-                        <a
-                          key={item.label}
-                          href={item.href ?? "#"}
-                          className={cn(
-                            "flex items-center justify-between rounded-md px-3 py-3 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                            isActive
-                              ? "text-purple-500 bg-purple-50"
-                              : "text-foreground/90 hover:bg-secondary"
-                          )}
-                        >
-                          {item.label}
-                          <MoveRight className="size-4 text-muted-foreground" aria-hidden="true" />
-                        </a>
-                      );
-                    })}
-                  </nav>
-                </div>
-                <Separator className="my-2" />
-                <div className="flex flex-col gap-2 p-3">
-                  <Button
-                    variant="secondary"
-                    className="w-full rounded-full"
-                    onClick={onJoinStap}
-                    aria-label="Find your passion"
+          <Sheet open={open} onOpenChange={setOpen}>
+            <SheetTrigger aria-label="Open menu" className={cn(buttonClass("dark"), "max-sm:min-h-11 max-sm:px-3 lg:hidden")}>
+              <Menu className="size-5" aria-hidden="true" />
+            </SheetTrigger>
+            <SheetContent side="right" aria-describedby={undefined} className="sk w-[min(340px,88vw)] border-0 bg-ink p-0 text-white">
+              <SheetHeader className="px-6 pt-6 pb-2">
+                <SheetTitle className="font-label text-[13px] font-normal uppercase text-white/70">Menu</SheetTitle>
+              </SheetHeader>
+              <nav aria-label="Mobile" className="flex flex-col px-6">
+                {mainNav.map((item) => (
+                  <Link
+                    key={item.label}
+                    href={item.href}
+                    onClick={() => setOpen(false)}
+                    className="border-b border-white/15 py-4 text-2xl font-light tracking-tight"
                   >
-                    Find your passion
-                  </Button>
-                  <Button
-                    className="w-full rounded-full bg-white border-purple-500 text-black hover:bg-purple-50 flex items-center gap-2"
-                    onClick={onRegister}
-                    aria-label="Contact Us"
-                  >
-                    <div className="flex items-center justify-center w-6 h-6 rounded-full bg-purple-500">
-                      <ChevronRight className="w-3 h-3 text-white" />
-                      <ChevronRight className="w-3 h-3 text-white -ml-1.5" />
-                    </div>
-                    <span>Contact Us</span>
-                  </Button>
-                </div>
-              </SheetContent>
-            </Sheet>
-          </div>
+                    {item.label}
+                  </Link>
+                ))}
+              </nav>
+            </SheetContent>
+          </Sheet>
         </div>
       </div>
     </header>

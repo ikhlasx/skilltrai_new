@@ -5,29 +5,6 @@ import Navigation from "@/components/Navigation";
 import { Calendar } from "@/components/ui/calendar";
 
 export default function RegisterPage() {
-  const handleRegister = React.useCallback(() => {
-    // Already on register page, do nothing or scroll to top
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }, []);
-
-  const handleJoinStap = React.useCallback(() => {
-    window.location.href = "/#stap";
-  }, []);
-
-  const handleBecomeTrainer = React.useCallback(() => {
-    window.location.href = "/events";
-  }, []);
-
-  const navItems = React.useMemo(
-    () => [
-      { label: "About", href: "/about" },
-      { label: "Programs", href: "/programs" },
-      { label: "Careers", href: "/careers" },
-      { label: "Events", href: "/events" },
-    ],
-    []
-  );
-
   // AdmissionSteps Component
   const AdmissionSteps = () => (
     <div className="mb-16">
@@ -564,13 +541,7 @@ export default function RegisterPage() {
 
   return (
     <div className="bg-white min-h-screen">
-      <Navigation
-        navItems={navItems}
-        onRegister={handleRegister}
-        onJoinStap={handleJoinStap}
-        onBecomeTrainer={handleBecomeTrainer}
-        logoHref="/"
-      />
+      <Navigation />
       <RegistrationForm />
     </div>
   );

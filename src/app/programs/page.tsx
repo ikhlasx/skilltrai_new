@@ -1,7 +1,6 @@
 "use client";
 
-import React, { useEffect, useCallback, useMemo } from "react";
-import { useRouter } from "next/navigation";
+import React, { useEffect } from "react";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { ProgramsShaderBackground } from "@/components/ProgramsShaderBackground";
@@ -13,30 +12,6 @@ const plusJakarta = Plus_Jakarta_Sans({ subsets: ["latin"], weight: ["400", "500
 const jetbrains = JetBrains_Mono({ subsets: ["latin"], weight: ["500"] });
 
 export default function ProgramsPage() {
-  const router = useRouter();
-
-  const handleRegister = useCallback(() => {
-    router.push("/register");
-  }, [router]);
-
-  const handleJoinStap = useCallback(() => {
-    router.push("/stap");
-  }, [router]);
-
-  const handleBecomeTrainer = useCallback(() => {
-    router.push("/events");
-  }, [router]);
-
-  const navItems = useMemo(
-    () => [
-      { label: "About", href: "/about" },
-      { label: "Programs", href: "/programs" },
-      { label: "Careers", href: "/careers" },
-      { label: "Events", href: "/events" },
-    ],
-    []
-  );
-
   useEffect(() => {
     // Subtle scroll reveal logic
     const observerOptions = {
@@ -69,12 +44,7 @@ export default function ProgramsPage() {
       
       <div className="relative z-10">
         {/* We keep the global navigation */}
-        <Navigation
-          navItems={navItems}
-          onRegister={handleRegister}
-          onJoinStap={handleJoinStap}
-          onBecomeTrainer={handleBecomeTrainer}
-        />
+        <Navigation />
 
         <main className="pt-32 pb-32 px-5 space-y-24 max-w-lg mx-auto md:max-w-4xl lg:max-w-6xl">
           
@@ -207,38 +177,10 @@ export default function ProgramsPage() {
             </div>
           </section>
 
-          {/* Urgency/CTA */}
-          <section className="reveal-section py-16 px-6 md:px-12 rounded-3xl bg-[#7c3aed]/20 border border-[#7c3aed]/30 text-center space-y-8 relative overflow-hidden max-w-4xl mx-auto">
-            {/* AI Agent Indicator (Pulsating Ring) */}
-            <div className="absolute -top-10 -left-10 w-40 h-40 border-2 border-[#d2bbff]/40 rounded-full programs-ai-pulse hidden md:block"></div>
-            
-            <div className="space-y-3 relative z-10">
-              <h2 className={`${sora.className} text-4xl md:text-6xl font-black text-white leading-tight`}>Student Spots.</h2>
-              <p className="text-lg md:text-xl text-[#ede0ff] font-semibold">
-                Selection is 100% Skill & Portfolio Based
-              </p>
-            </div>
-            
-            <div className="space-y-2 relative z-10 bg-black/20 p-4 rounded-xl inline-block backdrop-blur-sm border border-white/5">
-              <p className="text-[#e6feff] text-base md:text-lg font-medium">Only 3 Students will be selected in Each!</p>
-              <p className={`${jetbrains.className} text-white/70 text-sm`}>Deadline: 20TH June</p>
-            </div>
-            
-            <div className="pt-4 relative z-10 max-w-sm mx-auto">
-              <a 
-                href="https://forms.gle/Dv7oy3BWRvzTfb9N9"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="block w-full py-5 md:py-6 bg-gradient-to-r from-[#7c3aed] to-[#bb00a8] rounded-2xl font-semibold text-lg md:text-xl text-white shadow-[0_0_30px_rgba(124,58,237,0.4)] hover:shadow-[0_0_40px_rgba(124,58,237,0.6)] active:scale-95 transition-all duration-200"
-              >
-                Apply Now
-              </a>
-            </div>
-          </section>
           
         </main>
 
-        <Footer />
+        <Footer edgeClassName="bg-[#131315]" />
       </div>
     </div>
   );

@@ -24,18 +24,6 @@ import {
 export default function AboutPage() {
   const router = useRouter();
 
-  const handleRegister = React.useCallback(() => {
-    router.push("/register");
-  }, [router]);
-
-  const handleJoinStap = React.useCallback(() => {
-    router.push("/stap");
-  }, [router]);
-
-  const handleBecomeTrainer = React.useCallback(() => {
-    router.push("/events");
-  }, [router]);
-
   const handleExplorePrograms = React.useCallback(() => {
     router.push("/programs");
   }, [router]);
@@ -43,16 +31,6 @@ export default function AboutPage() {
   const handleContactUs = React.useCallback(() => {
     router.push("/register");
   }, [router]);
-
-  const navItems = React.useMemo(
-    () => [
-      { label: "About", href: "/about" },
-      { label: "Programs", href: "/programs" },
-      { label: "Careers", href: "/careers" },
-      { label: "Events", href: "/events" },
-    ],
-    []
-  );
 
   const coreValues = [
     {
@@ -166,12 +144,7 @@ export default function AboutPage() {
 
   return (
     <main className="min-h-dvh bg-background text-foreground">
-      <Navigation
-        navItems={navItems}
-        onRegister={handleRegister}
-        onJoinStap={handleJoinStap}
-        onBecomeTrainer={handleBecomeTrainer}
-      />
+      <Navigation />
 
       {/* Hero Section */}
       <section className="container py-12 md:py-16 lg:py-20">
